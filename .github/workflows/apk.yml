@@ -1,8 +1,6 @@
 name: Gerar APK
 
 on:
-  push:
-    paths: [projeto.zip]
   workflow_dispatch:
 
 permissions:
@@ -15,9 +13,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Abrir o projeto.zip
+      - name: Abrir o zip
         run: |
-          unzip -q projeto.zip -d app
+          unzip -q Treino-projeto.zip -d tmp
+          mv tmp/treino-app app
           ls app
 
       - uses: actions/setup-node@v4
